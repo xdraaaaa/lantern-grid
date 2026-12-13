@@ -1,0 +1,42 @@
+/* Lantern Grid — page shell. The game itself is one 1280x720 canvas;
+   the shell only centres it on ink-navy and scales it to the window. */
+:root {
+  --ink: #0d1420;
+  --ink-deep: #080d16;
+  --amber: #e8a33d;
+  --parchment: #e9dfc9;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink-deep);
+  color: var(--parchment);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background:
+    radial-gradient(900px 480px at 50% 38%, #14202f 0%, var(--ink-deep) 72%);
+}
+#game {
+  width: min(1280px, 100vw, calc(100vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#fallback {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
